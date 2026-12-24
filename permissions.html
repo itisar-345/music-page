@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Permissions - Ritisa</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #141414;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 18px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      text-decoration: none;
+      margin-bottom: 24px;
+    }
+
+    .back:hover { color: #111; }
+
+    h1 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .desc {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .section {
+      border: 1px solid #ececef;
+      border-radius: 7px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      padding: 12px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #f7f7f8;
+      border-bottom: 1px solid #ececef;
+      color: #333;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .perm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .perm-row:last-child { border-bottom: 0; }
+
+    .perm-info { flex: 1; }
+
+    .perm-name {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .perm-desc {
+      font-size: 11px;
+      color: #888;
+      line-height: 1.4;
+    }
+
+    .toggle {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+
+    .toggle input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #ccc;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    .toggle input:checked + .slider { background: #111; }
+    .toggle input:checked + .slider::before { transform: translateX(16px); }
+
+    .toggle input:disabled + .slider { opacity: 0.5; cursor: not-allowed; }
+
+    .save-btn {
+      width: 100%;
+      height: 44px;
+      border: 0;
+      border-radius: 7px;
+      background: #111;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s;
+    }
+
+    .save-btn:hover { background: #333; }
+
+    .saved-msg {
+      display: none;
+      text-align: center;
+      font-size: 11px;
+      color: #555;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="instagram-link.html">&#8592; Back</a>
+
+    <h1>Manage Permissions</h1>
+    <p class="desc">Control how this page uses cookies and tracks data. Essential cookies are always on.</p>
+
+    <div class="section">
+      <div class="section-title">Cookies</div>
+      <div class="perm-row">
+        <div class="perm-info">
+          <div class="perm-name">Essential Cookies</div>
+          <div class="perm-desc">Required for the page to function. Cannot be disabled.</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" checked disabled />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="perm-row">
+        <div class="perm-info">
+          <div class="perm-name">Analytics Cookies</div>
+          <div class="perm-desc">Helps understand how visitors interact with this page.</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="analytics" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Affiliate Links</div>
+      <div class="perm-row">
+        <div class="perm-info">
+          <div class="perm-name">Affiliate Tracking</div>
+          <div class="perm-desc">Links on this page may earn a small commission at no cost to you.</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="affiliate" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <button class="save-btn" onclick="savePrefs()">Save Preferences</button>
+    <p class="saved-msg" id="savedMsg">✓ Preferences saved</p>
+  </div>
+
+  <script>
+    const analytics = document.getElementById("analytics");
+    const affiliate = document.getElementById("affiliate");
+    const saved = JSON.parse(localStorage.getItem("perms") || "{}");
+    if (saved.analytics !== undefined) analytics.checked = saved.analytics;
+    if (saved.affiliate !== undefined) affiliate.checked = saved.affiliate;
+
+    function savePrefs() {
+      localStorage.setItem("perms", JSON.stringify({
+        analytics: analytics.checked,
+        affiliate: affiliate.checked,
+      }));
+      const msg = document.getElementById("savedMsg");
+      msg.style.display = "block";
+      setTimeout(() => msg.style.display = "none", 2000);
+    }
+  </script>
+</body>
+</html>
