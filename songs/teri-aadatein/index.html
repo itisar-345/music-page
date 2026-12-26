@@ -219,7 +219,7 @@
       </a>
 
       <!-- 2. YouTube Music -->
-      <a class="row" id="link-youtube" href="#" target="_blank" rel="noopener noreferrer">
+      <a class="row" id="link-youtubemusic" href="#" target="_blank" rel="noopener noreferrer">
         <span class="logo-slot">
           <svg width="128" height="26" viewBox="0 0 156 32" fill="none" role="img" aria-label="YouTube Music">
             <circle cx="15" cy="16" r="12.5" fill="#FF0000" />
@@ -231,7 +231,20 @@
         <span class="cta">Play</span>
       </a>
 
-      <!-- 3. Apple Music -->
+      <!-- 3. Amazon Music -->
+      <a class="row" id="link-amazonmusic" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="logo-slot">
+          <svg width="120" height="26" viewBox="0 0 148 32" fill="none" role="img" aria-label="Amazon Music">
+            <rect x="1" y="4" width="24" height="24" rx="4" fill="#232F3E" />
+            <path d="M7 20c2.5-1.2 5.5-1.8 8.5-1.2" stroke="#FF9900" stroke-width="2" stroke-linecap="round" />
+            <path d="M18 20.5c.8-.3 1.6-.2 2.2.2" stroke="#FF9900" stroke-width="2" stroke-linecap="round" />
+            <text x="31" y="21" fill="#111111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="-0.4">Amazon Music</text>
+          </svg>
+        </span>
+        <span class="cta">Play</span>
+      </a>
+
+      <!-- 4. Apple Music -->
       <a class="row" id="link-apple" href="#" target="_blank" rel="noopener noreferrer">
         <span class="logo-slot">
           <svg width="94" height="26" viewBox="0 0 116 32" fill="none" role="img" aria-label="Apple Music">
@@ -243,7 +256,7 @@
         <span class="cta">Play</span>
       </a>
 
-      <!-- 4. Instagram Reels -->
+      <!-- 5. Instagram Reels -->
       <a class="row" id="link-instagram" href="#" target="_blank" rel="noopener noreferrer">
         <span class="logo-slot">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -273,7 +286,7 @@
         <span class="cta">Go To</span>
       </a>
 
-      <!-- 5. Gaana -->
+      <!-- 6. Gaana -->
       <a class="row" id="link-gaana" href="#" target="_blank" rel="noopener noreferrer">
         <span class="logo-slot">
           <span class="gaana-pill">
@@ -283,6 +296,18 @@
           </span>
         </span>
         <span class="cta">Play</span>
+      </a>
+
+      <!-- 7. YouTube -->
+      <a class="row" id="link-youtube" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="logo-slot">
+          <svg width="96" height="26" viewBox="0 0 120 32" fill="none" role="img" aria-label="YouTube">
+            <rect x="1" y="4" width="24" height="18" rx="5" fill="#FF0000" />
+            <polygon points="10,9 18,13 10,17" fill="#FFFFFF" />
+            <text x="30" y="21" fill="#111111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="-0.4">YouTube</text>
+          </svg>
+        </span>
+        <span class="cta">Watch</span>
       </a>
     </section>
 
@@ -296,10 +321,12 @@
   <script src="info.js"></script>
   <script>
     document.getElementById("link-spotify").href = LINKS.spotify;
-    document.getElementById("link-youtube").href = LINKS.youtube;
+    document.getElementById("link-youtubemusic").href = LINKS.youtubemusic;
+    document.getElementById("link-amazonmusic").href = LINKS.amazonmusic;
     document.getElementById("link-apple").href = LINKS.apple;
     document.getElementById("link-instagram").href = LINKS.instagram;
     document.getElementById("link-gaana").href = LINKS.gaana;
+    document.getElementById("link-youtube").href = LINKS.youtube;
     document.getElementById("coverImg").src = COVER;
     document.getElementById("previewAudio").src = PREVIEW;
     const audio = document.getElementById("previewAudio");
